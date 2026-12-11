@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="header-row">
+    <h2>Page Visit Summary</h2>
+    <button class="btn btn-danger" (click)="clearVisits()">Clear Visits</button>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Username</th>
+        <th>Visit Count</th>
+        <th>Last Visit</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let item of summary; let i = index">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.username }}</td>
+          <td>{{ item.count }}</td>
+          <td>{{ item.lastVisit ? (item.lastVisit | date: 'dd-MM-yyyy hh:mm:ss a') : '-' }}</td>
+          <td>
+            <button class="link-btn" *ngIf="item.count > 0" (click)="toggleDetails(item.username)">
+              {{ selectedUser === item.username ? 'Hide' : 'View' }}
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="selectedUser === item.username">
+          <td colspan="5" class="details">
+            <table class="table inner">
+              <tr>
+                <th>Page</th>
+                <th>Visited At</th>
+              </tr>
+              <tr *ngFor="let v of item.visits">
+                <td>{{ v.page }}</td>
+                <td>{{ v.time | date: 'dd-MM-yyyy hh:mm:ss a' }}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+
+  <p *ngIf="summary.length === 0">No members found.</p>
+</div>

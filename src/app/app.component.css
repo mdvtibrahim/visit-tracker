@@ -1,0 +1,41 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #24292f;
+  /* color: #ff2; */
+  color: #fff;
+  padding: 12px 25px;
+  gap: 20px;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.menu a {
+  color: #ddd;
+  text-decoration: none;
+}
+
+.menu a.active {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.user {
+  font-size:14px;
+  color: #bbb;
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 13px;
+}

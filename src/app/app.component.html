@@ -1,0 +1,10 @@
+<nav class="navbar" *ngIf="authService.isLoggedIn()">
+  <div class="brand">Visit Tracker</div>
+  <div class="menu">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/summary" routerLinkActive="active" *ngIf="authService.hasRole('admin')">Summary</a>
+    <span class="user">{{ authService.getLoggedInUser()?.username }} ({{ authService.getLoggedInUser()?.role }})</span>
+    <button class="btn btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>
+<router-outlet></router-outlet>

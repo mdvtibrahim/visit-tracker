@@ -1,0 +1,20 @@
+<div class="container">
+
+  <div class="alert" *ngIf="accessDenied">
+    You don't have access to the Summary page.
+  </div>
+
+  <h2>Welcome, {{ user?.username }}</h2>
+  <p>You are logged in as <b>{{ user?.role }}</b>.</p>
+
+  <div class="card" *ngIf="user?.role === 'admin'">
+    <p>As an admin you can see page visits of all 
+      members.</p>
+    <a routerLink="/summary" class="btn">View Summary</a>
+  </div>
+
+  <div class="card" *ngIf="user?.role === 'member'">
+    <p>Your page visits are being tracked.</p>
+  </div>
+
+</div>

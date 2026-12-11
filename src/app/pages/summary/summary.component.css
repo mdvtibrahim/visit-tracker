@@ -1,0 +1,44 @@
+.header-row {
+  display: flex;
+  justify-content:space-between;
+  align-items: center;
+}
+
+.table {
+  width: 100%;
+  border-collapse:collapse;
+  background: #fff;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  /* justify-content: end; */
+  text-align: left;
+}
+
+.table th {
+  background: #f0f2f5;
+}
+
+.details {
+  background: #fafafa;
+}
+
+.inner th {
+  background: #e8ebef;
+}
+
+.link-btn {
+  background:none;
+  border:none;
+  color: #1a73e8;
+  cursor: pointer;
+  padding: 0; 
+}
+
+.btn-danger {
+
+  background: #d93025;
+}
